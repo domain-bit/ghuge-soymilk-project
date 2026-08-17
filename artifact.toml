@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "GHUGE SOYA MILK PVT LTD"
+description = "A mobile-friendly product and ordering website for GHUGE SOYA MILK PVT, explaining soybean processing, responsible crop-use guidance, and customer orders."
+version = "1.0.0"
+id = "artifacts/ghuge-soya-milk"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18310
+
+[services.development]
+run = "pnpm --filter @workspace/ghuge-soya-milk run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ghuge-soya-milk", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ghuge-soya-milk/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18310"
+BASE_PATH = "/"
